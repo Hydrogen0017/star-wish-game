@@ -49,7 +49,7 @@ class Chapters {
                     onComplete() {
                         game.unlockGalleryItem(3);
                         game.unlockChapter(2);
-                        alert('第一章完成！第二章已解锁！🌸');
+                        game.notify('第一章完成！第二章已解锁！🌸');
                     }
                 }
             ]
@@ -118,7 +118,7 @@ class Chapters {
                     onComplete() {
                         game.unlockGalleryItem(7);
                         game.unlockChapter(3);
-                        alert('第二章完成！第三章已解锁！🌸');
+                        game.notify('第二章完成！第三章已解锁！🌸');
                     }
                 }
             ]
@@ -228,7 +228,7 @@ class Chapters {
                     onComplete() {
                         game.unlockGalleryItem(13);
                         game.unlockChapter(4);
-                        alert('第三章完成！第四章已解锁！🌸');
+                        game.notify('第三章完成！第四章已解锁！🌸');
                     }
                 }
             ]
@@ -318,7 +318,7 @@ class Chapters {
                     onComplete() {
                         game.unlockGalleryItem(18);
                         game.unlockChapter(5);
-                        alert('第四章完成！第五章已解锁！🌸');
+                        game.notify('第四章完成！第五章已解锁！🌸');
                     }
                 }
             ]
@@ -448,7 +448,7 @@ class Chapters {
                     onComplete() {
                         game.unlockGalleryItem(26);
                         game.unlockChapter(6);
-                        alert('第五章完成！第六章已解锁！🌸');
+                        game.notify('第五章完成！第六章已解锁！🌸');
                     }
                 }
             ]
@@ -568,7 +568,7 @@ class Chapters {
                     onComplete() {
                         game.unlockGalleryItem(34);
                         game.unlockChapter(7);
-                        alert('第六章完成！第七章已解锁！🌸');
+                        game.notify('第六章完成！第七章已解锁！🌸');
                     }
                 }
             ]

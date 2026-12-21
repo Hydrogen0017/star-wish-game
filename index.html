@@ -2,79 +2,117 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>星语·昕愿</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
     <div id="game-container">
         <audio id="bgm" src="music/bgm2.mp3" loop preload="auto"></audio>
         <canvas id="game-canvas"></canvas>
-        <div id="dialogue-box" class="hidden">
-            <div id="dialogue-face-container">
-                <canvas id="dialogue-face" width="144" height="144"></canvas>
+
+        <!-- Minimal floating HUD (icon-only controls + active chapter pill) -->
+        <div id="hud-controls" class="hidden">
+            <div id="hud-chapter-badge" class="hidden"></div>
+            <div class="hud-actions">
+                <button id="btn-audio" class="hud-icon-btn" type="button" aria-label="Audio">
+                    <svg class="icon-sound-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg class="icon-sound-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button id="btn-menu" class="hud-icon-btn" type="button" aria-label="Menu">☰</button>
             </div>
-            <div id="dialogue-content">
-                <div id="dialogue-speaker"></div>
-                <div id="dialogue-text"></div>
-                <div id="dialogue-buttons">
-                    <button id="btn-prev-dialogue" class="dialogue-btn">◀ 上一句</button>
-                    <div id="dialogue-continue">▼</div>
+        </div>
+
+        <!-- Non-blocking toast notification -->
+        <div id="toast-notification" class="hidden" role="status" aria-live="polite"></div>
+
+        <!-- Glassmorphic floating dialogue box -->
+        <div id="dialogue-box" class="hidden">
+            <div id="dialogue-speaker-wrap">
+                <span id="dialogue-speaker"></span>
+            </div>
+            <div id="dialogue-inner">
+                <div id="dialogue-face-container">
+                    <canvas id="dialogue-face" width="144" height="144"></canvas>
+                </div>
+                <div id="dialogue-content">
+                    <div id="dialogue-text"></div>
+                    <div id="dialogue-buttons">
+                        <button id="btn-prev-dialogue" class="dialogue-btn" type="button">◀ 上一句</button>
+                        <div id="dialogue-continue" aria-hidden="true">▼</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialogue-progress">
+                <div id="dialogue-progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Menu modal -->
+        <div id="menu-overlay" class="modal-overlay hidden">
+            <div class="menu-box">
+                <h2>🌸 菜单</h2>
+                <div class="menu-actions">
+                    <button id="btn-continue" type="button">继续游戏</button>
+                    <button id="btn-chapters" type="button">章节选择</button>
+                    <button id="btn-gallery" type="button">花絮画廊</button>
+                    <button id="btn-save" type="button">保存进度</button>
                 </div>
             </div>
         </div>
-        <div id="menu-overlay" class="hidden">
-            <div class="menu-box">
-                <h2>🌸 菜单</h2>
-                <button id="btn-continue">继续游戏</button>
-                <button id="btn-chapters">章节选择</button>
-                <button id="btn-gallery">花絮画廊</button>
-                <button id="btn-save">保存进度</button>
-            </div>
-        </div>
-        <div id="chapter-select" class="hidden">
-            <div class="menu-box">
+
+        <!-- Chapter select modal -->
+        <div id="chapter-select" class="modal-overlay hidden">
+            <div class="menu-box menu-box-wide">
                 <h2>📖 章节选择</h2>
                 <div id="chapter-list"></div>
-                <button id="btn-back-menu">返回</button>
+                <button id="btn-back-menu" class="btn-secondary" type="button">返回</button>
             </div>
         </div>
-        <div id="gallery" class="hidden">
-            <div class="menu-box">
+
+        <!-- Gallery modal -->
+        <div id="gallery" class="modal-overlay hidden">
+            <div class="menu-box menu-box-wide">
                 <h2>🎨 花絮画廊</h2>
                 <div id="gallery-grid"></div>
-                <button id="btn-back-gallery">返回</button>
+                <div id="gallery-detail" class="empty"></div>
+                <button id="btn-back-gallery" class="btn-secondary" type="button">返回</button>
             </div>
         </div>
+
+        <!-- Title screen -->
         <div id="title-screen">
             <video id="title-video" src="start.mp4" autoplay muted loop playsinline></video>
+            <div class="title-vignette" aria-hidden="true"></div>
             <div id="title-buttons">
-                <button id="btn-start">开始游戏</button>
+                <button id="btn-start" type="button">开始游戏</button>
+                <div class="loading-track" aria-hidden="true">
+                    <div id="loading-bar"></div>
+                </div>
             </div>
         </div>
+
+        <!-- Ending screen -->
         <div id="ending-screen" class="hidden">
             <img id="ending-image" src="img/scenes/romantic_ending.jpg" alt="Ending">
-            <a id="ending-link" href="https://0017photowall.rth1.xyz/photo-wall.html" target="_blank">📷 进入时光相册</a>
+            <div class="ending-vignette" aria-hidden="true"></div>
+            <a id="ending-link" href="https://0017photowall.rth1.xyz/photo-wall.html" target="_blank" rel="noopener noreferrer">📷 进入时光相册</a>
         </div>
     </div>
-    <script src="js/engine.js"></script>
+
     <script src="js/assets.js"></script>
     <script src="js/chapters.js"></script>
     <script src="js/gallery.js"></script>
+    <script src="js/engine.js"></script>
     <script src="js/game.js"></script>
-    <script>
-        window.addEventListener('load', function() {
-            const bgm = document.getElementById('bgm');
-            if (bgm) {
-                bgm.volume = 0.3;
-                bgm.play().catch(() => {
-                    document.addEventListener('click', function playOnClick() {
-                        bgm.play().catch(() => {});
-                        document.removeEventListener('click', playOnClick);
-                    }, { once: true });
-                });
-            }
-        });
-    </script>
 </body>
 </html>
